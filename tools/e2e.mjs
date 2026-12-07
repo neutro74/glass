@@ -21,7 +21,7 @@ mkdirSync(shots, { recursive: true });
 
 const browser = process.env.BROWSER === 'firefox'
   ? await firefox.launch({ headless: true, firefoxUserPrefs: { 'media.autoplay.default': 0 } })
-  : await chromium.launch({ executablePath: process.env.CHROME || playwrightChromium(), headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  : await chromium.launch({ executablePath: process.env.CHROME || playwrightChromium(), headless: true, args: ['--autoplay-policy=no-user-gesture-required', ...(process.env.CHROME_ARGS ? process.env.CHROME_ARGS.split(' ') : [])] });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await context.addInitScript((t) => localStorage.setItem('glass.settings', JSON.stringify({ transport: t, hud: 'full' })), transport);
 const page = await context.newPage();
@@ -31,6 +31,14 @@ page.on('pageerror', (e) => console.log('[pageerror]', e.message));
 await page.goto(`${page_url}#a=${encodeURIComponent(address)}&k=${encodeURIComponent(key)}`);
 await page.waitForSelector('#stream:not(.hidden)', { timeout: 15000 });
 await page.waitForTimeout(7000);
+
+// VIEW_ONLY=1 for a real desktop: read the stats and leave its mouse and keyboard alone.
+if (process.env.VIEW_ONLY) {
+  await page.waitForTimeout(3000);
+  console.log(await page.evaluate(() => document.querySelector('#hud').textContent));
+  await browser.close();
+  process.exit(0);
+}
 
 // Move the remote pointer and click, to exercise input.
 await page.mouse.move(700, 450);
