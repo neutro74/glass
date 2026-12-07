@@ -1,0 +1,14 @@
+[Unit]
+Description=Glass remote desktop server
+# Needs the Wayland session (WAYLAND_DISPLAY comes from the imported session environment).
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/glassd
+Restart=on-failure
+RestartSec=2
+Environment=GLASS_PORT=8723 GLASS_BIND=127.0.0.1
+
+[Install]
+WantedBy=graphical-session.target

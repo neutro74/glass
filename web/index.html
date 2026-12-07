@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Glass</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="connect" class="view">
+    <div class="connect-card">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 21 21 11M15 23l8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h1>Glass</h1>
+      </div>
+      <p class="lede">Remote access to your PC.</p>
+      <form id="connect-form" autocomplete="on">
+        <label class="field">
+          <span>Address</span>
+          <input id="address" name="address" placeholder="pc.example.ts.net/glass" spellcheck="false" autocapitalize="off" required>
+        </label>
+        <label class="field">
+          <span>Key</span>
+          <div class="secret">
+            <input id="key" name="key" type="password" autocomplete="current-password" spellcheck="false" required>
+            <button type="button" id="show-key" class="text-btn">Show</button>
+          </div>
+        </label>
+        <label class="row-check">
+          <input type="checkbox" id="remember" checked>
+          <span class="switch"></span>
+          <span>Remember on this device</span>
+        </label>
+        <button class="primary" id="connect-btn" type="submit">Connect</button>
+        <p id="connect-status" class="status" role="status"></p>
+      </form>
+    </div>
+    <p class="foot">Run <code>glassd</code> on the PC. Its key is in <code>~/.config/glass/key</code>.</p>
+  </main>
+
+  <section id="stream" class="view hidden">
+    <div id="stage">
+      <video id="video" playsinline autoplay muted disablepictureinpicture></video>
+      <canvas id="canvas" class="hidden"></canvas>
+      <audio id="audio" autoplay></audio>
+    </div>
+    <div id="hud" class="hidden"></div>
+    <div id="edge"></div>
+    <nav id="bar" aria-label="Stream controls">
+      <div class="bar-stats" id="bar-stats">Connecting</div>
+      <div class="bar-buttons" id="bar-buttons"></div>
+    </nav>
+    <aside id="panel" aria-label="Settings">
+      <header class="panel-head">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <button class="icon-btn" id="panel-close" title="Close"></button>
+      </header>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+    <div id="toast" role="status"></div>
+  </section>
+</body>
+</html>
